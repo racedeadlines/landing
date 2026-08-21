@@ -7,7 +7,6 @@
   --line: rgba(11, 103, 56, 0.14);
   --blue: #17894c;
   --blue-bright: #08783a;
-  --coral: #56a978;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
     Arial, sans-serif;
 }
@@ -129,11 +128,10 @@ svg {
 .hero-inner {
   position: relative;
   display: grid;
-  min-height: 810px;
   align-items: center;
   grid-template-columns: minmax(0, 1fr) minmax(440px, 0.85fr);
   gap: 70px;
-  padding-block: 76px 82px;
+  padding-block: 44px 52px;
 }
 
 .eyebrow {
@@ -219,9 +217,18 @@ svg {
   box-shadow: 0 16px 34px rgba(18, 61, 37, 0.25);
 }
 
+/*
+  The phone is in flow, so the stage is exactly as tall as the phone and can
+  never be clipped by the section below it. The block padding leaves room for
+  the corners the 2.2deg rotation pushes past the layout box.
+*/
 .phone-stage {
   position: relative;
-  min-height: 650px;
+  display: flex;
+  justify-content: center;
+  width: min(520px, 100%);
+  margin-inline: auto;
+  padding-block: 10px;
 }
 
 .orbit {
@@ -244,15 +251,19 @@ svg {
   height: 410px;
 }
 
+/*
+  content-box so the aspect ratio describes the screen rather than the screen
+  plus the bezel; with the global border-box the two drift apart and the
+  screenshot gets letterboxed inside the frame.
+*/
 .phone {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  top: 0;
-  left: 50%;
-  width: 328px;
-  height: 666px;
+  box-sizing: content-box;
+  width: 278px;
+  aspect-ratio: 1320 / 2868;
   overflow: hidden;
-  transform: translateX(-50%) rotate(2.2deg);
+  transform: rotate(2.2deg);
   border: 7px solid #1b3325;
   border-radius: 48px;
   background: #f9fcfa;
@@ -262,342 +273,66 @@ svg {
     0 0 70px rgba(23, 137, 76, 0.14);
 }
 
-.phone-top {
-  position: relative;
-  display: flex;
-  height: 45px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 23px;
-  color: #263b2e;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.phone-island {
-  position: absolute;
-  top: 9px;
-  left: 50%;
-  width: 91px;
-  height: 26px;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: #030405;
-}
-
-.phone-status {
-  font-size: 8px;
-  letter-spacing: 2px;
-}
-
-.phone-screen {
-  padding: 9px 17px 0;
-}
-
-.app-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.app-heading p,
-.race-copy > p {
-  margin: 0;
-  color: #668472;
-  font-size: 7px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-}
-
-.app-heading h2 {
-  margin: 5px 0 0;
-  font-size: 22px;
-  letter-spacing: -0.05em;
-}
-
-.app-avatar {
-  display: grid;
-  width: 35px;
-  height: 35px;
-  place-items: center;
-  border: 1px solid #c8dfd0;
-  border-radius: 50%;
-  background: #e6f4eb;
-  color: #157844;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.app-search {
-  display: flex;
-  height: 38px;
-  align-items: center;
-  gap: 9px;
-  margin-top: 18px;
-  border: 1px solid #d8e6dc;
-  border-radius: 11px;
-  background: #f0f6f2;
-  color: #75867b;
-  padding: 0 12px;
-  font-size: 10px;
-}
-
-.app-search svg {
-  width: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-width: 1.8;
-}
-
-.app-filter-row {
-  display: flex;
-  gap: 8px;
-  margin: 12px 0;
-}
-
-.app-filter-row span {
-  border: 1px solid #d8e6dc;
-  border-radius: 999px;
-  color: #6d8074;
-  padding: 6px 10px;
-  font-size: 8px;
-  font-weight: 700;
-}
-
-.app-filter-row .active {
-  border-color: rgba(23, 137, 76, 0.4);
-  background: rgba(23, 137, 76, 0.1);
-  color: #126d3e;
-}
-
-.race-list {
-  display: grid;
-  gap: 9px;
-}
-
-.race-card {
-  display: grid;
-  align-items: center;
-  grid-template-columns: 42px minmax(0, 1fr) auto;
-  gap: 10px;
-  border: 1px solid #dce9e0;
-  border-radius: 15px;
-  background: #ffffff;
-  padding: 11px 10px;
-  box-shadow: 0 5px 15px rgba(25, 73, 43, 0.05);
-}
-
-.race-date {
-  display: grid;
-  width: 42px;
-  height: 48px;
-  place-content: center;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.race-date.blue {
-  background: #e3f4e9;
-  color: #11713e;
-}
-
-.race-date.coral {
-  background: #d4eddd;
-  color: #205f3c;
-}
-
-.race-date strong {
-  font-size: 9px;
-}
-
-.race-date span {
-  margin-top: 2px;
-  font-size: 15px;
-  font-weight: 850;
-}
-
-.race-copy {
-  min-width: 0;
-}
-
-.race-copy h3 {
-  overflow: hidden;
-  margin: 3px 0 6px;
-  font-size: 11px;
-  letter-spacing: -0.02em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.race-copy div {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: #73877a;
-  font-size: 7px;
-}
-
-.race-copy div strong {
-  margin-left: 2px;
-  color: #4f6758;
-}
-
-.status-dot,
-.note-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
-.status-dot.blue,
-.note-dot.blue {
-  background: var(--blue);
-  box-shadow: 0 0 8px var(--blue);
-}
-
-.status-dot.coral,
-.note-dot.coral {
-  background: var(--coral);
-  box-shadow: 0 0 8px var(--coral);
-}
-
-.race-card button {
-  border: 1px solid rgba(23, 137, 76, 0.42);
-  border-radius: 999px;
-  background: rgba(23, 137, 76, 0.1);
-  color: #126d3e;
-  padding: 6px 8px;
-  font-size: 7px;
-  font-weight: 800;
-}
-
-.app-callout {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-top: 11px;
-  border: 1px solid rgba(23, 137, 76, 0.22);
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(23, 137, 76, 0.14), rgba(23, 137, 76, 0.04));
-  padding: 11px;
-}
-
-.app-callout > span {
-  display: grid;
-  width: 28px;
-  height: 28px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--blue);
-  font-size: 11px;
-}
-
-.app-callout strong {
+.phone-screenshot {
   display: block;
-  font-size: 9px;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
-.app-callout p {
-  margin: 3px 0 0;
-  color: #6d8274;
-  font-size: 7px;
+.showcase {
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  padding-block: clamp(72px, 9vw, 118px);
 }
 
-.phone-nav {
-  position: absolute;
-  right: 0;
-  bottom: 19px;
-  left: 0;
-  display: flex;
-  height: 64px;
-  align-items: center;
-  justify-content: space-around;
-  border-top: 1px solid #dce9e0;
-  background: #f9fcfa;
+.showcase-heading {
+  max-width: 720px;
 }
 
-.phone-nav span {
+.showcase-heading h2 {
+  margin: 22px 0 0;
+  color: var(--ink);
+  font-size: clamp(38px, 5vw, 66px);
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+
+.showcase-heading > p:last-child {
+  max-width: 610px;
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.shot-row {
   display: grid;
-  justify-items: center;
-  gap: 4px;
-  color: #839188;
-  font-size: 7px;
+  align-items: start;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 48px;
 }
 
-.phone-nav .selected {
-  color: #17894c;
+.shot {
+  margin: 0;
 }
 
-.phone-nav svg {
-  width: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.6;
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(11, 103, 56, .15);
+  border-radius: 28px;
+  box-shadow: 0 22px 55px rgba(18, 61, 37, .13);
 }
 
-.home-indicator {
-  position: absolute;
-  bottom: 7px;
-  left: 50%;
-  width: 108px;
-  height: 4px;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: #d1d4da;
-}
-
-.floating-note {
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid #cfe2d5;
-  border-radius: 13px;
-  background: rgba(255, 255, 255, 0.94);
-  padding: 11px 13px;
-  box-shadow: 0 16px 38px rgba(24, 68, 41, 0.16);
-  backdrop-filter: blur(12px);
-  color: #365541;
-  font-size: 9px;
+.shot figcaption {
+  margin-top: 16px;
+  color: #3f5848;
+  font-size: 14px;
   font-weight: 700;
-}
-
-.note-deadline {
-  top: 113px;
-  left: -2px;
-  transform: rotate(-3deg);
-}
-
-.note-friend {
-  right: -25px;
-  bottom: 120px;
-  transform: rotate(1deg);
-}
-
-.avatar-stack {
-  display: flex;
-}
-
-.avatar-stack i {
-  display: grid;
-  width: 24px;
-  height: 24px;
-  place-items: center;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  background: #1b8750;
-  color: #ffffff;
-  font-size: 8px;
-  font-style: normal;
-}
-
-.avatar-stack i + i {
-  margin-left: -7px;
-  background: #58a777;
+  line-height: 1.45;
 }
 
 .race-ticker {
@@ -641,59 +376,11 @@ svg {
   to { transform: translateX(-50%); }
 }
 
-.showcase {
-  border-top: 1px solid var(--line);
-  background: var(--panel);
-  padding: clamp(3rem, 8vw, 5.5rem) 0;
-}
-
-.showcase h2 {
-  margin: 0;
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-}
-
-.showcase-lede {
-  margin: 0.6rem 0 0;
-  color: var(--muted);
-}
-
-.shot-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(14px, 2.5vw, 26px);
-  max-width: 880px;
-  margin-top: clamp(1.75rem, 4vw, 2.75rem);
-}
-
-.shot {
-  margin: 0;
-}
-
-/* Sized to the 1320x2868 capture so real screenshots drop in without reflow. */
-.shot-frame {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1320 / 2868;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: #000000;
-  object-fit: cover;
-}
-
-.shot figcaption {
-  margin-top: 0.75rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
 @media (max-width: 1000px) {
   .hero-inner {
     min-height: auto;
     grid-template-columns: 1fr;
-    padding-top: 105px;
+    padding-block: 72px 56px;
     text-align: center;
   }
 
@@ -703,10 +390,8 @@ svg {
     flex-direction: column;
   }
 
-  .phone-stage {
-    width: min(520px, 100%);
-    min-height: 680px;
-    margin-inline: auto;
+  .shot-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
 }
@@ -717,8 +402,7 @@ svg {
   }
 
   .hero-inner {
-    gap: 44px;
-    padding-block: 86px 42px;
+    padding-block: 64px 52px;
   }
 
   .hero h1 {
@@ -729,22 +413,24 @@ svg {
     font-size: 16px;
   }
 
-  .phone-stage {
-    min-height: 620px;
-    transform: scale(0.9);
-    transform-origin: top center;
+  .phone {
+    width: 254px;
   }
 
-  .note-deadline {
-    left: -15px;
+  .showcase-heading {
+    text-align: center;
   }
 
-  .note-friend {
-    right: -15px;
+  .showcase-heading .eyebrow {
+    justify-content: center;
   }
 
   .shot-row {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 14px;
+  }
+
+  .shot img {
+    border-radius: 20px;
   }
 
 }
@@ -768,9 +454,8 @@ svg {
     height: 27px;
   }
 
-  .phone-stage {
-    margin-bottom: -60px;
-    transform: scale(0.78);
+  .phone {
+    width: 220px;
   }
 
   .store-status {

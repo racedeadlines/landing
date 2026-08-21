@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
@@ -15,7 +15,7 @@
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://www.racepoke.com/assets/race-poke-og.png">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles.css?v=20260820-1">
     <script src="/site.js" defer></script>
   </head>
   <body>
@@ -35,6 +35,8 @@
       <section class="hero">
         <div class="hero-grid" aria-hidden="true"></div>
         <div class="hero-glow" aria-hidden="true"></div>
+        <section class="race-ticker" aria-label="Races available in Race Poke"><div class="race-ticker-track"></div></section>
+
         <div class="shell hero-inner">
           <div class="hero-copy">
             <p class="eyebrow"><span></span>Never miss another race registration</p>
@@ -59,81 +61,43 @@
             </div>
           </div>
 
-          <div class="phone-stage" aria-label="Preview of the Race Poke app">
+          <div class="phone-stage">
             <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-            <div class="floating-note note-deadline"><span class="note-dot coral"></span>Registration opens in 12 days</div>
-            <div class="floating-note note-friend"><span class="avatar-stack" aria-hidden="true"><i>A</i><i>M</i></span>2 friends are running</div>
             <div class="phone">
-              <div class="phone-top"><span>9:41</span><span class="phone-island"></span><span class="phone-status">● ◒</span></div>
-              <div class="phone-screen">
-                <div class="app-heading"><div><p>GOOD MORNING</p><h2>Find your next race.</h2></div><span class="app-avatar">A</span></div>
-                <div class="app-search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Search races</div>
-                <div class="app-filter-row"><span class="active">All races</span><span>Road</span><span>Trail</span></div>
-                <div class="race-list">
-                  <article class="race-card">
-                    <div class="race-date blue"><strong>APR</strong><span>20</span></div>
-                    <div class="race-copy"><p>BOSTON, MA</p><h3>Boston Marathon</h3><div><span class="status-dot blue"></span>Registration opens<strong>in 12 days</strong></div></div>
-                    <button type="button" tabindex="-1" aria-hidden="true">Poke</button>
-                  </article>
-                  <article class="race-card">
-                    <div class="race-date coral"><strong>OCT</strong><span>11</span></div>
-                    <div class="race-copy"><p>CHICAGO, IL</p><h3>Chicago Marathon</h3><div><span class="status-dot coral"></span>Drawing results<strong>Dec 9</strong></div></div>
-                    <button type="button" tabindex="-1" aria-hidden="true">Poke</button>
-                  </article>
-                </div>
-                <div class="app-callout"><span>✓</span><div><strong>You're all set</strong><p>We'll poke you before registration opens.</p></div></div>
-              </div>
-              <div class="phone-nav">
-                <span class="selected"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m15 9-2 4-4 2 2-4 4-2Z"/></svg>Discover</span>
-                <span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3v6M16 3v6M4 11h16"/></svg>My races</span>
-                <span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2"/><path d="M3 20c0-4 2-6 6-6s6 2 6 6M15 15c3 0 5 1.7 5 5"/></svg>Friends</span>
-              </div>
-              <div class="home-indicator"></div>
+              <img class="phone-screenshot" src="/assets/screenshots/discover.jpg?v=20260820-1" width="660" height="1434" alt="Race Poke Discover screen showing upcoming races and registration dates">
             </div>
           </div>
         </div>
-        <div class="race-ticker" aria-label="Races available in Race Poke"><div class="race-ticker-track"></div></div>
       </section>
 
       <section class="showcase" aria-labelledby="showcase-title">
         <div class="shell">
-          <h2 id="showcase-title">Inside the app</h2>
-          <p class="showcase-lede">Screenshots from Race Poke on iPhone.</p>
-          <!--
-            PLACEHOLDER SCREENSHOTS. Swap each .shot-frame for the real capture
-            before submission, keeping the same order and captions:
-
-              <figure class="shot">
-                <img class="shot-frame" src="/assets/screenshots/01-discover.png"
-                     width="1320" height="2868" alt="Discover races and entry dates in Race Poke">
-                <figcaption>Discover races and entry dates</figcaption>
-              </figure>
-
-            Captures must show the app exactly as it runs, use fictional account
-            data, and match what the App Store listing and this page claim. Do
-            not composite them into an iPhone bezel unless the bezel is Apple's
-            own product image, used unmodified.
-          -->
+          <div class="showcase-heading">
+            <p class="eyebrow"><span></span>Inside Race Poke</p>
+            <h2 id="showcase-title">Race day starts before registration.</h2>
+            <p>Discover the date, set the reminder, and keep your running crew in the loop.</p>
+          </div>
           <div class="shot-row">
             <figure class="shot">
-              <div class="shot-frame" role="img" aria-label="Screenshot placeholder: discover races and entry dates"></div>
-              <figcaption>Discover races and entry dates</figcaption>
+              <img src="/assets/screenshots/discover.jpg?v=20260820-1" width="660" height="1434" loading="lazy" alt="Discover races and entry dates in Race Poke">
+              <figcaption>Find races before registration closes.</figcaption>
             </figure>
             <figure class="shot">
-              <div class="shot-frame" role="img" aria-label="Screenshot placeholder: choose push reminders"></div>
-              <figcaption>Choose push reminders</figcaption>
+              <img src="/assets/screenshots/race-detail.jpg?v=20260820-1" width="660" height="1434" loading="lazy" alt="Tokyo Marathon details and reminder controls in Race Poke">
+              <figcaption>Keep dates, official links, and reminders together.</figcaption>
             </figure>
             <figure class="shot">
-              <div class="shot-frame" role="img" aria-label="Screenshot placeholder: alerts inbox"></div>
-              <figcaption>Keep up in the Alerts inbox</figcaption>
+              <img src="/assets/screenshots/alerts.jpg?v=20260820-1" width="660" height="1434" loading="lazy" alt="Race Poke Alerts inbox with likes, comments, and mentions">
+              <figcaption>Catch up on comments, likes, and mentions.</figcaption>
             </figure>
             <figure class="shot">
-              <div class="shot-frame" role="img" aria-label="Screenshot placeholder: friends and activity"></div>
-              <figcaption>Manage friends and activity</figcaption>
+              <img src="/assets/screenshots/friends.jpg?v=20260820-1" width="660" height="1434" loading="lazy" alt="Friend and pending request management in Race Poke">
+              <figcaption>Plan with runners you actually know.</figcaption>
             </figure>
           </div>
         </div>
       </section>
+
     </main>
     <footer class="site-footer">
       <div class="shell">
