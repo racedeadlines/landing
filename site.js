@@ -1,30 +1,60 @@
-const races = [
-  "BMW Berlin Marathon", "Boston Marathon", "Bank of America Chicago Marathon",
-  "TCS London Marathon", "TCS New York City Marathon", "TCS Sydney Marathon",
-  "Tokyo Marathon", "Shanghai Marathon", "Sanlam Cape Town Marathon",
-  "Taipei Marathon", "Hong Kong 100", "Credit Union Cherry Blossom 10 Mile Run",
-  "Big Sur International Marathon", "Osaka Marathon",
-  "Valencia Marathon Trinidad Alfonso Zurich", "NN Marathon Rotterdam",
-  "Copenhagen Marathon", "Irish Life Dublin Marathon", "Kyoto Marathon",
-  "Fukuoka Marathon", "Nagoya Women's Marathon", "Kumamoto Castle Marathon",
-  "United Airlines NYC Half", "RBC Brooklyn Half", "Royal Parks Half Marathon",
-  "AJ Bell Great North Run", "London Landmarks Half Marathon",
-  "GENERALI Berlin Half Marathon", "Copenhagen Half Marathon",
-  "Independence Blue Cross Broad Street Run",
-  "Northside Hospital Peachtree Road Race", "ASICS Falmouth Road Race",
-  "Dipsea Race", "Delta Dental Mount Washington Road Race",
-  "Western States Endurance Run", "Hardrock Hundred Endurance Run",
-  "Leadville Trail 100 Run", "High Lonesome 100", "The San Francisco Marathon",
-  "ASICS Los Angeles Marathon", "Oakland Marathon", "Napa Valley Marathon",
-  "Golden Gate Half Marathon",
-]
+const scrollcraft = window.ScrollCraft?.mount(document.body)
 
-const track = document.querySelector(".race-ticker-track")
-if (track) {
-  for (const race of [...races, ...races]) {
-    const item = document.createElement("span")
-    item.className = "ticker-item"
-    item.innerHTML = `<span>${race}</span><i>↗</i>`
-    track.append(item)
-  }
+const folio = document.querySelector(".chapter-folio")
+const closeSection = document.querySelector(".close-section")
+const chapters = ["follow", "entry", "friends"].map((name) => ({
+  name,
+  section: document.querySelector(`[data-chapter="${name}"]`),
+  link: document.querySelector(`[data-folio-link="${name}"]`),
+}))
+
+let folioFrame = 0
+
+function updateFolio() {
+  folioFrame = 0
+  if (!folio || chapters.some(({ section, link }) => !section || !link)) return
+
+  const readingLine = window.scrollY + window.innerHeight * 0.46
+  let active = -1
+
+  chapters.forEach(({ section }, index) => {
+    if (readingLine >= section.offsetTop) active = index
+  })
+
+  chapters.forEach(({ name, link }, index) => {
+    const isActive = index === active
+    const isComplete = active > index
+
+    link.classList.toggle("is-active", isActive)
+    link.classList.toggle("is-complete", isComplete)
+
+    if (isActive) {
+      link.setAttribute("aria-current", "step")
+      folio.setAttribute("data-sc-verify-state", name)
+    } else {
+      link.removeAttribute("aria-current")
+    }
+  })
+
+  if (active < 0) folio.setAttribute("data-sc-verify-state", "overview")
+  const closeIsReading = closeSection && readingLine >= closeSection.offsetTop
+  folio.classList.toggle(
+    "is-inverted",
+    (active === 1 || closeIsReading) && window.innerWidth > 800,
+  )
 }
+
+function requestFolioUpdate() {
+  if (folioFrame) return
+  folioFrame = window.requestAnimationFrame(updateFolio)
+}
+
+window.addEventListener("scroll", requestFolioUpdate, { passive: true })
+window.addEventListener("resize", requestFolioUpdate, { passive: true })
+
+document.fonts?.ready.then(() => {
+  scrollcraft?.layout()
+  updateFolio()
+})
+
+updateFolio()

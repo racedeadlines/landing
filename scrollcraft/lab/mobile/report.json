@@ -1,0 +1,947 @@
+{
+  "doc": {
+    "height": 8283,
+    "vh": 844,
+    "acts": [
+      "flow",
+      "flow",
+      "pan",
+      "flow",
+      "flow",
+      "flow"
+    ],
+    "world": null
+  },
+  "report": [
+    {
+      "i": 0,
+      "y": 0,
+      "pct": 0,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "inset(0px 100% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        2217
+      ],
+      "segs": [],
+      "custom": [
+        "overview"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 1,
+      "y": 45,
+      "pct": 1,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "inset(0px 100% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        2172
+      ],
+      "segs": [],
+      "custom": [
+        "overview"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 2,
+      "y": 163,
+      "pct": 2,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "inset(0px 100% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        2054
+      ],
+      "segs": [],
+      "custom": [
+        "overview"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 3,
+      "y": 471,
+      "pct": 6,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "inset(0px 76.55% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        1746
+      ],
+      "segs": [],
+      "custom": [
+        "follow"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 4,
+      "y": 487,
+      "pct": 7,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "inset(0px 74.3% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        1730
+      ],
+      "segs": [],
+      "custom": [
+        "follow"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 5,
+      "y": 811,
+      "pct": 11,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "inset(0px 24.2% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        1406
+      ],
+      "segs": [],
+      "custom": [
+        "follow"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 6,
+      "y": 896,
+      "pct": 12,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "inset(0px 13.33% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        1321
+      ],
+      "segs": [],
+      "custom": [
+        "follow"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 7,
+      "y": 1322,
+      "pct": 18,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        895
+      ],
+      "segs": [],
+      "custom": [
+        "follow"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 8,
+      "y": 1747,
+      "pct": 23,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        470
+      ],
+      "segs": [],
+      "custom": [
+        "follow"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 9,
+      "y": 2173,
+      "pct": 29,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        44
+      ],
+      "segs": [],
+      "custom": [
+        "entry"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 10,
+      "y": 2261,
+      "pct": 30,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -24
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        0
+      ],
+      "segs": [],
+      "custom": [
+        "entry"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 11,
+      "y": 2682,
+      "pct": 36,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -255
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        0
+      ],
+      "segs": [],
+      "custom": [
+        "entry"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 12,
+      "y": 3104,
+      "pct": 42,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -486
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        0
+      ],
+      "segs": [],
+      "custom": [
+        "entry"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 13,
+      "y": 3525,
+      "pct": 47,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -717
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        0
+      ],
+      "segs": [],
+      "custom": [
+        "entry"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 14,
+      "y": 3946,
+      "pct": 53,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -948
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "none",
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        0
+      ],
+      "segs": [],
+      "custom": [
+        "entry"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 15,
+      "y": 4367,
+      "pct": 59,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1179
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 100%)",
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        0
+      ],
+      "segs": [],
+      "custom": [
+        "entry"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 16,
+      "y": 4451,
+      "pct": 60,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 100%)",
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -39
+      ],
+      "segs": [],
+      "custom": [
+        "entry"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 17,
+      "y": 4830,
+      "pct": 65,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 64.12%)",
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -418
+      ],
+      "segs": [],
+      "custom": [
+        "entry"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 18,
+      "y": 5209,
+      "pct": 70,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 3.69%)",
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        -797
+      ],
+      "segs": [],
+      "custom": [
+        "friends"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 19,
+      "y": 5578,
+      "pct": 75,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 0%)",
+        "inset(0px 100% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -1166
+      ],
+      "segs": [],
+      "custom": [
+        "friends"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 20,
+      "y": 5588,
+      "pct": 75,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 0%)",
+        "inset(0px 100% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -1176
+      ],
+      "segs": [],
+      "custom": [
+        "friends"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 21,
+      "y": 5927,
+      "pct": 80,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 0%)",
+        "inset(0px 80.79% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -1515
+      ],
+      "segs": [],
+      "custom": [
+        "friends"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 22,
+      "y": 5967,
+      "pct": 80,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 0%)",
+        "inset(0px 74.85% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -1555
+      ],
+      "segs": [],
+      "custom": [
+        "friends"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 23,
+      "y": 6276,
+      "pct": 84,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 0%)",
+        "inset(0px 22.96% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -1864
+      ],
+      "segs": [],
+      "custom": [
+        "friends"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 24,
+      "y": 6346,
+      "pct": 85,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 0%)",
+        "inset(0px 13.3% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -1934
+      ],
+      "segs": [],
+      "custom": [
+        "friends"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 25,
+      "y": 6550,
+      "pct": 88,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 0%)",
+        "inset(0px 0% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -2138
+      ],
+      "segs": [],
+      "custom": [
+        "friends"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 26,
+      "y": 6625,
+      "pct": 89,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 0%)",
+        "inset(0px 0% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -2213
+      ],
+      "segs": [],
+      "custom": [
+        "friends"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 27,
+      "y": 6890,
+      "pct": 93,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 0%)",
+        "inset(0px 0% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -2478
+      ],
+      "segs": [],
+      "custom": [
+        "friends"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 28,
+      "y": 6974,
+      "pct": 94,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 0%)",
+        "inset(0px 0% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -2562
+      ],
+      "segs": [],
+      "custom": [
+        "friends"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 29,
+      "y": 7229,
+      "pct": 97,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 0%)",
+        "inset(0px 0% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -2817
+      ],
+      "segs": [],
+      "custom": [
+        "friends"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 30,
+      "y": 7323,
+      "pct": 98,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 0%)",
+        "inset(0px 0% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -2911
+      ],
+      "segs": [],
+      "custom": [
+        "friends"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    },
+    {
+      "i": 31,
+      "y": 7439,
+      "pct": 100,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1203
+      ],
+      "wipes": [
+        "inset(0px 0% 0px 0px)",
+        "inset(0px 0px 0px 0%)",
+        "inset(0px 0% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -3027
+      ],
+      "segs": [],
+      "custom": [
+        "friends"
+      ],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#f5f7f3"
+    }
+  ],
+  "consoleErrors": [],
+  "failed": []
+}

@@ -1,118 +1,223 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="no-js">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <title>Race Poke — Never miss a race deadline</title>
-    <meta name="description" content="Get push notifications when it's time to register for races and keep track of the races your friends are running. Brought to you by a fellow runner stressed about registering for NYRR races.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f7f3">
+    <title>Race Poke | Race reminders with friends</title>
+    <meta name="description" content="Follow races, choose reminders for registration and lottery dates, and see what your friends are running. Enter through the official race site.">
     <link rel="canonical" href="https://www.racepoke.com/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/assets/icon.png">
-    <meta property="og:title" content="Race Poke — Never miss a race deadline">
-    <meta property="og:description" content="Get push notifications when it's time to register for races and keep track of the races your friends are running.">
+    <meta property="og:title" content="Race Poke | Race reminders with friends">
+    <meta property="og:description" content="Follow the race. Know when entry opens. See what your friends are running.">
     <meta property="og:url" content="https://www.racepoke.com/">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://www.racepoke.com/assets/race-poke-og.png">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="/styles.css?v=20260820-1">
-    <script src="/site.js" defer></script>
+    <script>document.documentElement.classList.remove("no-js")</script>
+    <link rel="stylesheet" href="/scrollcraft.css?v=20260824-1">
+    <link rel="stylesheet" href="/styles.css?v=20260824-1">
+    <script src="/scrollcraft.js?v=20260824-1" defer></script>
+    <script src="/site.js?v=20260824-1" defer></script>
+    <noscript>
+      <style>
+        [data-sc-in], [data-sc-stagger] > *, [data-sc-cue] { opacity: 1 !important; transform: none !important; }
+        [data-sc-reveal] { clip-path: none !important; }
+        .entry-chapter { height: auto !important; }
+        .entry-stage { position: relative !important; height: auto !important; overflow: visible !important; }
+        .entry-rail { display: grid !important; transform: none !important; }
+      </style>
+    </noscript>
   </head>
   <body>
-    <header class="site-header">
-      <div class="shell header-inner">
-        <a class="brand" href="/" aria-label="Race Poke home">
-          <span class="brand-icons" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M16.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm-3.6 13.9 1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.39 1.59 3.39 2.5 5.5 2.5v-2c-1.76.03-3.4-.89-4.3-2.4l-1-1.6A2.1 2.1 0 0 0 15 6c-.3 0-.5.1-.8.1L9 8.3V13h2V9.6l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4ZM4 9a1 1 0 1 1 0-2h3v2H4Zm1-4a1 1 0 1 1 0-2h5v2H5Zm-2 8a1 1 0 1 1 0-2h4v2H3Z"/></svg>
-            <svg class="brand-tap" viewBox="0 0 24 24"><path d="M10 9a1 1 0 0 1 2 0v4.47l1.21.13 4.94 2.19c.53.24.85.77.85 1.35v4.36A1.54 1.54 0 0 1 17.5 23H11c-.38 0-.74-.15-1-.43l-4.9-4.2.74-.77c.19-.21.46-.32.74-.32h.22L10 19V9Zm1-4a4 4 0 0 1 2 7.46v-1.22A3 3 0 1 0 9 11.24v1.22A4 4 0 0 1 11 5Z"/></svg>
-          </span>
-          <span>Race Poke</span>
+    <span data-sc-progress aria-hidden="true"></span>
+
+    <aside class="chapter-folio" aria-label="Page chapters" data-sc-verify-state="overview">
+      <p class="folio-name" aria-hidden="true">Race plan</p>
+      <nav class="folio-nav">
+        <a class="folio-link" data-folio-link="follow" href="#follow">
+          <span class="folio-marker" aria-hidden="true"></span>
+          <span class="folio-label">Follow</span>
         </a>
-      </div>
-    </header>
+        <a class="folio-link" data-folio-link="entry" href="#entry">
+          <span class="folio-marker" aria-hidden="true"></span>
+          <span class="folio-label">Enter</span>
+        </a>
+        <a class="folio-link" data-folio-link="friends" href="#friends">
+          <span class="folio-marker" aria-hidden="true"></span>
+          <span class="folio-label">Friends</span>
+        </a>
+      </nav>
+    </aside>
 
-    <main>
-      <section class="hero">
-        <div class="hero-grid" aria-hidden="true"></div>
-        <div class="hero-glow" aria-hidden="true"></div>
-        <section class="race-ticker" aria-label="Races available in Race Poke"><div class="race-ticker-track"></div></section>
+    <main id="top">
+      <section class="title-page sc-section" data-sc-act="flow" aria-labelledby="hero-title">
+        <div class="title-grid" aria-hidden="true"></div>
+        <div class="sc-wrap title-layout">
+          <header class="title-mark" data-sc-in>
+            <a class="brand" href="#top" aria-label="Race Poke home">
+              <span class="brand-icons" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M16.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm-3.6 13.9 1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.39 1.59 3.39 2.5 5.5 2.5v-2c-1.76.03-3.4-.89-4.3-2.4l-1-1.6A2.1 2.1 0 0 0 15 6c-.3 0-.5.1-.8.1L9 8.3V13h2V9.6l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4ZM4 9a1 1 0 1 1 0-2h3v2H4Zm1-4a1 1 0 1 1 0-2h5v2H5Zm-2 8a1 1 0 1 1 0-2h4v2H3Z"/></svg>
+                <svg class="brand-tap" viewBox="0 0 24 24"><path d="M10 9a1 1 0 0 1 2 0v4.47l1.21.13 4.94 2.19c.53.24.85.77.85 1.35v4.36A1.54 1.54 0 0 1 17.5 23H11c-.38 0-.74-.15-1-.43l-4.9-4.2.74-.77c.19-.21.46-.32.74-.32h.22L10 19V9Zm1-4a4 4 0 0 1 2 7.46v-1.22A3 3 0 1 0 9 11.24v1.22A4 4 0 0 1 11 5Z"/></svg>
+              </span>
+              <span>Race Poke</span>
+            </a>
+            <p>Race reminders with friends</p>
+          </header>
 
-        <div class="shell hero-inner">
-          <div class="hero-copy">
-            <p class="eyebrow"><span></span>Never miss another race registration</p>
-            <h1>Catch the race.<br><em>Before the deadline.</em></h1>
-            <p class="hero-lede">
-              Get push notifications when it's time to register for races.
-              Keep track of the races your friends are running.
-              <span class="runner-note">Brought to you by a fellow runner stressed about registering for NYRR races.</span>
-            </p>
-            <!--
-              STORE BADGES: intentionally absent until the listings are live.
-              Do not hand-draw a badge or the Apple logo. At launch, replace this
-              block with the official artwork downloaded from Apple's App Store
-              Marketing Tools and Google Play's brand assets, used unmodified,
-              at or above the minimum size and clear space each vendor requires.
-              Apple permits only the "Download on the App Store" and "Pre-order
-              on the App Store" wording — never "Coming soon".
-            -->
-            <div class="store-status" id="download">
-              <p class="store-status-line">Coming soon to the App Store&reg; and Google Play&trade;.</p>
-              <a class="store-status-link" href="/download">See launch details</a>
+          <div class="title-copy" data-sc-in data-sc-stagger="70">
+            <h1 id="hero-title" class="sc-display sc-display--xl">Know when to enter.</h1>
+            <p class="title-lede">Follow races, choose reminders, and see what your friends are running.</p>
+            <a class="text-link" href="/download">See launch details <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="title-note" data-sc-in>
+            <p>Coming soon to the App Store<sup>®</sup> and Google Play<sup>™</sup>.</p>
+            <span aria-hidden="true">United States and Canada</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="follow" class="chapter chapter-follow sc-section" data-sc-act="flow" data-chapter="follow" aria-labelledby="follow-title">
+        <div class="sc-wrap editorial-spread">
+          <div class="chapter-copy sc-stack" data-sc-in data-sc-stagger="65">
+            <p class="chapter-label">Follow</p>
+            <h2 id="follow-title" class="sc-display sc-display--lg">Keep the races you care about in one place.</h2>
+            <p class="sc-body">Search by race, distance, or location. Save a reminder and keep the race in My Races.</p>
+            <dl class="chapter-facts">
+              <div>
+                <dt>Find</dt>
+                <dd>Browse upcoming races and entry status.</dd>
+              </div>
+              <div>
+                <dt>Save</dt>
+                <dd>Choose the dates you want to hear about.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="screen-figure screen-figure-follow" data-sc-reveal="left" data-sc-reveal-at="0.08 0.5">
+            <div class="phone-frame" data-sc-parallax="-0.38">
+              <img src="/assets/screenshots/discover.jpg?v=20260820-1" width="660" height="1434" alt="Race Poke Discover screen with race search, entry dates, and reminder actions">
+            </div>
+            <figcaption>Discover shows current race and registration information available to Race Poke.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="entry" class="entry-chapter" data-sc-act="pan" data-sc-span="3.6" data-chapter="entry" aria-labelledby="entry-title">
+        <div class="sc-stage entry-stage" data-sc-stage>
+          <div class="entry-rail" data-sc-pan="0.06" aria-label="How Race Poke helps with race entry">
+            <article class="entry-panel entry-lead" style="--i: 0">
+              <p class="chapter-label">Enter</p>
+              <h2 id="entry-title" class="sc-display sc-display--lg">Be ready when entry opens.</h2>
+              <p>Race Poke helps with the dates. The race organizer handles your entry.</p>
+            </article>
+
+            <article class="entry-panel entry-step" style="--i: 1">
+              <p class="entry-word">Save</p>
+              <h3>Follow the race.</h3>
+              <p>Keep its registration window and drawing date close.</p>
+              <div class="date-window" aria-hidden="true">
+                <span>Registration</span>
+                <i></i>
+                <strong>Open</strong>
+              </div>
+            </article>
+
+            <article class="entry-panel entry-screen" style="--i: 2">
+              <div class="phone-frame phone-frame-entry">
+                <img src="/assets/screenshots/race-detail.jpg?v=20260820-1" width="660" height="1434" alt="Tokyo Marathon detail screen with registration status, official race website, and reminder button">
+              </div>
+              <div>
+                <p class="entry-word">Remind</p>
+                <h3>Choose the useful dates.</h3>
+                <p>Get push reminders for selected openings, deadlines, and lottery drawings.</p>
+              </div>
+            </article>
+
+            <article class="entry-panel entry-official" style="--i: 3">
+              <p class="entry-word">Enter</p>
+              <h3>Use the official race site.</h3>
+              <p>Race Poke links you to the organizer. It does not submit your entry or guarantee a spot.</p>
+              <span class="official-link">Official race website <i aria-hidden="true">↗</i></span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="friends" class="chapter chapter-friends sc-section" data-sc-act="flow" data-chapter="friends" aria-labelledby="friends-title">
+        <div class="sc-wrap friends-spread">
+          <div class="friends-media" data-sc-reveal="right" data-sc-reveal-at="0.05 0.45">
+            <div class="phone-frame phone-frame-friends">
+              <img src="/assets/screenshots/friends.jpg?v=20260820-1" width="660" height="1434" loading="lazy" alt="Race Poke Friends screen with an accepted friend and a pending request">
+            </div>
+            <div class="phone-frame phone-frame-alerts" data-sc-parallax="0.46">
+              <img src="/assets/screenshots/alerts.jpg?v=20260820-1" width="660" height="1434" loading="lazy" alt="Race Poke Alerts screen with likes, comments, and mentions from friends">
             </div>
           </div>
 
-          <div class="phone-stage">
-            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-            <div class="phone">
-              <img class="phone-screenshot" src="/assets/screenshots/discover.jpg?v=20260820-1" width="660" height="1434" alt="Race Poke Discover screen showing upcoming races and registration dates">
+          <div class="chapter-copy sc-stack" data-sc-in data-sc-stagger="65">
+            <p class="chapter-label">Friends</p>
+            <h2 id="friends-title" class="sc-display sc-display--lg">See what your friends are running.</h2>
+            <p class="sc-body">See the races accepted friends are interested in or racing. Keep up with their likes, comments, and mentions.</p>
+            <p class="privacy-note">Only friends you have added back can see your races.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="facts-section sc-section" data-sc-act="flow" aria-labelledby="facts-title">
+        <div class="sc-wrap">
+          <div class="facts-heading" data-sc-in>
+            <h2 id="facts-title" class="sc-display sc-display--md">What Race Poke does.</h2>
+            <p>A reminder is not an entry.</p>
+          </div>
+
+          <div class="facts-rule" data-sc-reveal="left" data-sc-reveal-at="0.08 0.55">
+            <div class="fact-column">
+              <h3>It does</h3>
+              <ul>
+                <li>Track race and registration dates available to Race Poke.</li>
+                <li>Send the push reminders you choose.</li>
+                <li>Link to the official race website.</li>
+              </ul>
+            </div>
+            <div class="fact-column fact-column-no">
+              <h3>It does not</h3>
+              <ul>
+                <li>Enter a lottery for you.</li>
+                <li>Guarantee a spot or reminder delivery.</li>
+                <li>Replace the organizer's latest information.</li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="showcase" aria-labelledby="showcase-title">
-        <div class="shell">
-          <div class="showcase-heading">
-            <p class="eyebrow"><span></span>Inside Race Poke</p>
-            <h2 id="showcase-title">Race day starts before registration.</h2>
-            <p>Discover the date, set the reminder, and keep your running crew in the loop.</p>
-          </div>
-          <div class="shot-row">
-            <figure class="shot">
-              <img src="/assets/screenshots/discover.jpg?v=20260820-1" width="660" height="1434" loading="lazy" alt="Discover races and entry dates in Race Poke">
-              <figcaption>Find races before registration closes.</figcaption>
-            </figure>
-            <figure class="shot">
-              <img src="/assets/screenshots/race-detail.jpg?v=20260820-1" width="660" height="1434" loading="lazy" alt="Tokyo Marathon details and reminder controls in Race Poke">
-              <figcaption>Keep dates, official links, and reminders together.</figcaption>
-            </figure>
-            <figure class="shot">
-              <img src="/assets/screenshots/alerts.jpg?v=20260820-1" width="660" height="1434" loading="lazy" alt="Race Poke Alerts inbox with likes, comments, and mentions">
-              <figcaption>Catch up on comments, likes, and mentions.</figcaption>
-            </figure>
-            <figure class="shot">
-              <img src="/assets/screenshots/friends.jpg?v=20260820-1" width="660" height="1434" loading="lazy" alt="Friend and pending request management in Race Poke">
-              <figcaption>Plan with runners you actually know.</figcaption>
-            </figure>
-          </div>
+      <section id="download" class="close-section sc-section" data-sc-act="flow" aria-labelledby="close-title">
+        <div class="close-grid" aria-hidden="true"></div>
+        <div class="sc-wrap close-layout" data-sc-in data-sc-stagger="75">
+          <p class="close-mark">Race Poke</p>
+          <h2 id="close-title" class="sc-display sc-display--lg">Pick the race. Keep the dates close.</h2>
+          <p class="close-copy">Coming soon to iOS and Android in the United States and Canada.</p>
+          <p class="close-action">Ready when the listings are live? <a href="/download">See launch details <span aria-hidden="true">↗</span></a></p>
         </div>
-      </section>
 
+        <footer class="site-footer">
+          <div class="sc-wrap footer-inner">
+            <span>© 2026 Race Poke</span>
+            <nav aria-label="Legal and support">
+              <a href="/terms">Terms</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/community-guidelines">Community Guidelines</a>
+              <a href="/support">Support</a>
+              <a href="/delete-account">Delete account</a>
+            </nav>
+          </div>
+          <p class="sc-wrap footer-legal">App Store is a service mark of Apple Inc., registered in the U.S. and other countries. Google Play is a trademark of Google LLC.</p>
+        </footer>
+      </section>
     </main>
-    <footer class="site-footer">
-      <div class="shell">
-        <div class="footer-inner">
-          <span>© 2026 Race Poke</span>
-          <nav aria-label="Legal and support">
-            <a href="/terms">Terms</a>
-            <a href="/privacy">Privacy</a>
-            <a href="/community-guidelines">Community Guidelines</a>
-            <a href="/support">Support</a>
-            <a href="/delete-account">Delete account</a>
-          </nav>
-        </div>
-        <p class="footer-legal">App Store is a service mark of Apple Inc., registered in the U.S. and other countries. Google Play is a trademark of Google LLC.</p>
-      </div>
-    </footer>
   </body>
 </html>
