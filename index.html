@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#000000">
     <title>Race Poke — Never miss a race deadline</title>
-    <meta name="description" content="Get push notifications when it's time to register for races and keep track of the races your friends are running. Brought to you by a fellow runner stressed about registering for NYRR races.">
+    <meta name="description" content="Never forget to register for a race again.">
     <link rel="canonical" href="https://www.racepoke.com/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/assets/icon.png">
@@ -15,8 +15,8 @@
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://www.racepoke.com/assets/race-poke-og.png">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="/styles.css?v=20260820-1">
-    <script src="/site.js" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=20260825-6">
+    <script src="/site.js?v=20260825-6" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -28,77 +28,176 @@
           </span>
           <span>Race Poke</span>
         </a>
+        <a class="pill" href="/download">Get the app</a>
       </div>
     </header>
 
     <main>
       <section class="hero">
-        <div class="hero-grid" aria-hidden="true"></div>
         <div class="hero-glow" aria-hidden="true"></div>
-        <section class="race-ticker" aria-label="Races available in Race Poke"><div class="race-ticker-track"></div></section>
+        <div class="hero-grid" aria-hidden="true"></div>
 
         <div class="shell hero-inner">
-          <div class="hero-copy">
-            <p class="eyebrow"><span></span>Never miss another race registration</p>
-            <h1>Catch the race.<br><em>Before the deadline.</em></h1>
-            <p class="hero-lede">
-              Get push notifications when it's time to register for races.
-              Keep track of the races your friends are running.
-              <span class="runner-note">Brought to you by a fellow runner stressed about registering for NYRR races.</span>
-            </p>
-            <!--
-              STORE BADGES: intentionally absent until the listings are live.
-              Do not hand-draw a badge or the Apple logo. At launch, replace this
-              block with the official artwork downloaded from Apple's App Store
-              Marketing Tools and Google Play's brand assets, used unmodified,
-              at or above the minimum size and clear space each vendor requires.
-              Apple permits only the "Download on the App Store" and "Pre-order
-              on the App Store" wording — never "Coming soon".
-            -->
-            <div class="store-status" id="download">
-              <p class="store-status-line">Coming soon to the App Store&reg; and Google Play&trade;.</p>
-              <a class="store-status-link" href="/download">See launch details</a>
-            </div>
+          <h1>Hey, slowpoke</h1>
+          <p class="hero-lede">Never forget to register for a race again.</p>
+
+          <!--
+            STORE BADGES: intentionally absent until the listings are live.
+            The "Coming soon" pill below is plain marketing copy carrying no
+            store name, logo, or badge artwork, which is why it is fine as-is.
+            Apple's wording rule ("Download on the App Store" / "Pre-order on
+            the App Store", never "Coming soon") governs the badge lockup, so
+            it binds only once real artwork lands here.
+            At launch, replace this block with the official artwork from
+            Apple's App Store Marketing Tools and Google Play's brand assets,
+            used unmodified, at or above the minimum size and clear space each
+            vendor requires. Never hand-draw a badge or the Apple logo.
+          -->
+          <div class="store-status">
+            <span class="pill pill-static">Coming soon</span>
           </div>
 
+          <!--
+            The four screens crossfade on a CSS timeline (see .phone-media).
+            To swap in a real screen recording later, replace this whole
+            .phone-media block with:
+              <video class="phone-media" autoplay loop muted playsinline
+                     poster="/assets/screenshots/discover.jpg">
+                <source src="/assets/hero.mp4" type="video/mp4">
+              </video>
+            encoded at 1320x2868 (or any 1320/2868 ratio) so it fills the frame.
+          -->
           <div class="phone-stage">
-            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="orbit orbit-one" aria-hidden="true"></div>
+            <div class="orbit orbit-two" aria-hidden="true"></div>
             <div class="phone">
-              <img class="phone-screenshot" src="/assets/screenshots/discover.jpg?v=20260820-1" width="660" height="1434" alt="Race Poke Discover screen showing upcoming races and registration dates">
+              <div class="phone-media">
+                <img src="/assets/screenshots/discover.jpg?v=20260825-6" width="660" height="1434" alt="Race Poke Discover screen showing upcoming races and registration dates">
+                <img src="/assets/screenshots/race-detail.jpg?v=20260825-6" width="660" height="1434" alt="Tokyo Marathon details and reminder controls in Race Poke">
+                <img src="/assets/screenshots/alerts.jpg?v=20260825-6" width="660" height="1434" alt="Race Poke Alerts inbox with likes, comments, and mentions">
+                <img src="/assets/screenshots/friends.jpg?v=20260825-6" width="660" height="1434" alt="Friend and pending request management in Race Poke">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="race-ticker" aria-label="Races tracked in Race Poke">
+          <div class="race-ticker-track"></div>
+        </section>
+      </section>
+
+      <section class="features" aria-labelledby="features-title">
+        <div class="shell">
+          <div class="section-head reveal">
+            <h2 id="features-title">Race day starts before registration.</h2>
+          </div>
+
+          <div class="card-grid">
+            <div class="card-col">
+              <article class="card card-short reveal">
+                <h3>Every date that matters.</h3>
+                <p>Registration open, close, drawing, and race day. All tracked on your calendar for you.</p>
+                <div class="fig fig-cal" aria-hidden="true">
+                  <div class="cal">
+                    <div class="cal-head"><span>March 2027</span><span>Tokyo</span></div>
+                    <div class="cal-grid">
+                      <i>1</i><i>2</i><i class="is-open">3</i><i>4</i><i>5</i><i>6</i><i>7</i>
+                      <i>8</i><i>9</i><i>10</i><i class="is-close">11</i><i>12</i><i>13</i><i>14</i>
+                      <i>15</i><i>16</i><i>17</i><i class="is-draw">18</i><i>19</i><i>20</i><i>21</i>
+                      <i>22</i><i>23</i><i>24</i><i>25</i><i>26</i><i>27</i><i class="is-race">28</i>
+                    </div>
+                    <div class="cal-key">
+                      <span><b class="k-open"></b>Opens</span>
+                      <span><b class="k-close"></b>Closes</span>
+                      <span><b class="k-draw"></b>Drawing</span>
+                      <span><b class="k-race"></b>Race day</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card card-tall card-alt reveal">
+                <h3>See what your crew is running.</h3>
+                <p>Follow friends, plan together.</p>
+                <div class="fig fig-crew" aria-hidden="true">
+                  <div class="crew">
+                    <span class="avatar" style="background:#199e70">JK</span>
+                    <span class="crew-body"><strong>@joshkerr</strong><span>Boston Marathon</span></span>
+                    <span class="crew-tag racing">Racing</span>
+                  </div>
+                  <div class="crew">
+                    <span class="avatar" style="background:#d95926">EK</span>
+                    <span class="crew-body"><strong>@eliudkipchoge</strong><span>Berlin Marathon</span></span>
+                    <span class="crew-tag racing">Racing</span>
+                  </div>
+                  <div class="crew">
+                    <span class="avatar" style="background:#3987e5">CD</span>
+                    <span class="crew-body"><strong>@courtney_dauwalter</strong><span>NYC Half</span></span>
+                    <span class="crew-tag interested">Interested</span>
+                  </div>
+                  <div class="crew">
+                    <span class="avatar avatar-emoji" style="background:#8a8a8a" data-fallback="👉">🫵</span>
+                    <span class="crew-body"><strong>@thiscouldbeyou</strong><span>Chicago Marathon</span></span>
+                    <span class="crew-tag interested">Interested</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="card-col">
+              <article class="card card-tall reveal">
+                <h3>A poke before every deadline.</h3>
+                <p>Push notifications before registration opens and when lottery results are out.</p>
+                <div class="fig fig-notify" aria-hidden="true">
+                  <div class="notif is-past">
+                    <span class="notif-icon i-draw"><svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2Zm6-6v-5a6 6 0 0 0-5-5.91V4a1 1 0 0 0-2 0v1.09A6 6 0 0 0 6 11v5l-2 2v1h16v-1Z"/></svg></span>
+                    <span class="notif-body"><strong>Berlin Marathon</strong><span>Lottery results are in</span></span>
+                  </div>
+                  <div class="notif">
+                    <span class="notif-icon i-close"><svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2Zm6-6v-5a6 6 0 0 0-5-5.91V4a1 1 0 0 0-2 0v1.09A6 6 0 0 0 6 11v5l-2 2v1h16v-1Z"/></svg></span>
+                    <span class="notif-body"><strong>Boston Marathon</strong><span>Entry closes in 3 days</span></span>
+                  </div>
+                  <div class="notif is-live">
+                    <span class="notif-icon i-open"><svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2Zm6-6v-5a6 6 0 0 0-5-5.91V4a1 1 0 0 0-2 0v1.09A6 6 0 0 0 6 11v5l-2 2v1h16v-1Z"/></svg></span>
+                    <span class="notif-body"><strong>Tokyo Marathon</strong><span>Registration opens in 24 hours</span></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card card-short card-alt reveal">
+                <h3>Lottery, charity, qualifying time, it doesn't matter.</h3>
+                <p>Alerts for every entry type.</p>
+                <div class="fig fig-routes" aria-hidden="true">
+                  <div class="routes">
+                    <span class="route is-on"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4Z"/></svg>Lottery</span>
+                    <span class="route">Qualifying Time</span>
+                    <span class="route is-on"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4Z"/></svg>Charity</span>
+                    <span class="route">New York 9+1</span>
+                    <span class="route is-on"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4Z"/></svg>Open sale</span>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="showcase" aria-labelledby="showcase-title">
+      <section class="outro">
         <div class="shell">
-          <div class="showcase-heading">
-            <p class="eyebrow"><span></span>Inside Race Poke</p>
-            <h2 id="showcase-title">Race day starts before registration.</h2>
-            <p>Discover the date, set the reminder, and keep your running crew in the loop.</p>
-          </div>
-          <div class="shot-row">
-            <figure class="shot">
-              <img src="/assets/screenshots/discover.jpg?v=20260820-1" width="660" height="1434" loading="lazy" alt="Discover races and entry dates in Race Poke">
-              <figcaption>Find races before registration closes.</figcaption>
-            </figure>
-            <figure class="shot">
-              <img src="/assets/screenshots/race-detail.jpg?v=20260820-1" width="660" height="1434" loading="lazy" alt="Tokyo Marathon details and reminder controls in Race Poke">
-              <figcaption>Keep dates, official links, and reminders together.</figcaption>
-            </figure>
-            <figure class="shot">
-              <img src="/assets/screenshots/alerts.jpg?v=20260820-1" width="660" height="1434" loading="lazy" alt="Race Poke Alerts inbox with likes, comments, and mentions">
-              <figcaption>Catch up on comments, likes, and mentions.</figcaption>
-            </figure>
-            <figure class="shot">
-              <img src="/assets/screenshots/friends.jpg?v=20260820-1" width="660" height="1434" loading="lazy" alt="Friend and pending request management in Race Poke">
-              <figcaption>Plan with runners you actually know.</figcaption>
-            </figure>
+          <div class="reveal">
+            <h2>Stop refreshing <em>race websites.</em></h2>
+            <p>
+              Race Poke watches the registration calendar so you don't have to.
+              Follow a race once, and get poked when it counts.
+            </p>
+            <div class="store-status">
+              <span class="pill pill-static">Coming soon</span>
+            </div>
           </div>
         </div>
       </section>
-
     </main>
+
     <footer class="site-footer">
       <div class="shell">
         <div class="footer-inner">

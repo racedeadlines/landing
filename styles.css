@@ -1,12 +1,40 @@
+/*
+  Race Poke marketing site — dark theme.
+
+  Every page in this repo shares this one stylesheet, so the .document rules at
+  the bottom keep the legal/support pages on the same palette as the landing
+  page. There is no build step and no framework; see CLAUDE.md.
+*/
+
 :root {
-  --ink: #13281b;
-  --muted: #66786c;
-  --dim: #87968d;
-  --night: #f7fbf8;
-  --panel: #ffffff;
-  --line: rgba(11, 103, 56, 0.14);
-  --blue: #17894c;
-  --blue-bright: #08783a;
+  --bg: #000000;
+  --bg-soft: #0a0a0a;
+  --card: #101010;
+  --card-alt: #0b0b0b;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-bright: rgba(255, 255, 255, 0.28);
+  --text: #ffffff;
+  --muted: #a1a1a1;
+  --dim: #6f6f6f;
+  --accent: #ffffff;
+  --accent-deep: #9a9a9a;
+  --accent-ink: #000000;
+
+  /*
+    Infographic palette. Three categorical hues validated together against the
+    card surface on the all-pairs gate (worst CVD dE 9.4, worst normal-vision
+    dE 20.9, all >=3:1 on both #000 and the card). A fourth hue could not clear
+    all-pairs at this lightness, so "race day" is white -- it separates by
+    lightness rather than hue, the most colourblind-robust slot available.
+    The -ink steps are lightened for small bold text on tinted backgrounds.
+  */
+  --c-open: #199e70;
+  --c-close: #d95926;
+  --c-draw: #3987e5;
+  --c-race: #ffffff;
+  --c-open-ink: #4fd6a1;
+  --c-close-ink: #f08a5f;
+  --c-draw-ink: #7fb4f0;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
     Arial, sans-serif;
 }
@@ -17,15 +45,18 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
+  background: var(--bg);
 }
 
 body {
   margin: 0;
-  background: var(--night);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 a {
@@ -33,12 +64,13 @@ a {
   text-decoration: none;
 }
 
-button {
-  font: inherit;
-}
-
 svg {
   display: block;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .shell {
@@ -46,329 +78,335 @@ svg {
   margin-inline: auto;
 }
 
+/* ---------------------------------------------------------------- header */
+
 .site-header {
   position: fixed;
   z-index: 100;
   top: 0;
   right: 0;
   left: 0;
-  border-bottom: 1px solid rgba(11, 103, 56, 0.12);
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(18px);
+  border-bottom: 1px solid transparent;
+  transition: background 220ms ease, border-color 220ms ease;
+}
+
+/* site.js adds .is-stuck once the page scrolls off the top. */
+.site-header.is-stuck {
+  border-bottom-color: var(--line);
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(20px);
 }
 
 .header-inner {
   display: flex;
-  min-height: 88px;
+  min-height: 84px;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
-  color: #123d25;
-  font-size: 28px;
+  gap: 10px;
+  color: var(--text);
+  font-size: 25px;
   font-style: italic;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-weight: 750;
+  letter-spacing: -0.03em;
 }
 
 .brand-icons {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  color: #17894c;
+  gap: 3px;
+  color: var(--accent);
 }
 
 .brand-icons svg {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   fill: currentColor;
 }
 
 .brand-icons .brand-tap {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   transform: rotate(90deg);
 }
+
+.pill {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--accent);
+  padding: 0 24px;
+  color: var(--accent-ink);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: transform 200ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    box-shadow 200ms ease;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(255, 255, 255, 0.18);
+}
+
+/*
+  Pre-launch status, not a control. It keeps the pill's shape so it still
+  anchors the hero, but takes no hover lift and no pointer cursor, so it does
+  not read as a button that failed to do anything when clicked.
+*/
+.pill-static {
+  cursor: default;
+}
+
+.pill-static:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.pill-ghost {
+  border: 1px solid var(--line-bright);
+  background: transparent;
+  color: var(--text);
+}
+
+.pill-ghost:hover {
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------ hero */
 
 .hero {
   position: relative;
   overflow: hidden;
-  padding-top: 88px;
-  background:
-    radial-gradient(circle at 72% 25%, rgba(23, 137, 76, 0.14), transparent 35%),
-    linear-gradient(180deg, #ffffff 0%, #f7fbf8 100%);
-}
-
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  opacity: 0.28;
-  background-image:
-    linear-gradient(rgba(11, 103, 56, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(11, 103, 56, 0.08) 1px, transparent 1px);
-  background-size: 54px 54px;
-  mask-image: linear-gradient(to bottom, black, transparent 88%);
+  padding-top: 84px;
 }
 
 .hero-glow {
   position: absolute;
-  top: 12%;
-  left: -10%;
-  width: 560px;
-  height: 560px;
+  z-index: 0;
+  top: -18%;
+  left: 50%;
+  width: min(1100px, 130vw);
+  height: min(1100px, 130vw);
+  transform: translateX(-50%);
   border-radius: 50%;
-  background: rgba(23, 137, 76, 0.1);
-  filter: blur(80px);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.03) 42%,
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: linear-gradient(to bottom, black 10%, transparent 82%);
+  pointer-events: none;
 }
 
 .hero-inner {
   position: relative;
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(0, 1fr) minmax(440px, 0.85fr);
-  gap: 70px;
-  padding-block: 44px 52px;
-}
-
-.eyebrow {
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 0;
-  color: #187f49;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-}
-
-.eyebrow > span {
-  width: 20px;
-  height: 2px;
-  background: var(--blue-bright);
+  flex-direction: column;
+  padding-block: clamp(48px, 8vw, 92px) 0;
+  text-align: center;
 }
 
 .hero h1 {
-  max-width: 700px;
-  margin: 24px 0 0;
-  font-size: clamp(56px, 6.2vw, 91px);
-  font-weight: 800;
-  letter-spacing: -0.067em;
-  line-height: 0.97;
-}
-
-.hero h1 em {
-  color: var(--blue-bright);
-  font-style: normal;
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(48px, 8.2vw, 118px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.94;
 }
 
 .hero-lede {
-  max-width: 580px;
-  margin: 30px 0 0;
-  color: #5e7165;
-  font-size: 18px;
-  line-height: 1.7;
-}
-
-.runner-note {
-  display: block;
-  margin-top: 12px;
+  max-width: 56ch;
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-size: clamp(16px, 1.55vw, 19px);
+  line-height: 1.65;
 }
 
 /*
-  Store badges are deliberately not drawn here. When the listings go live, the
-  official Apple and Google badge artwork replaces .store-status; it must be
-  used unmodified, so give it its own rule rather than restyling these.
+  STORE BADGES: intentionally absent until the listings are live.
+  Do not hand-draw a badge or the Apple logo. At launch, replace this block
+  with the official artwork downloaded from Apple's App Store Marketing Tools
+  and Google Play's brand assets, used unmodified, at or above the minimum
+  size and clear space each vendor requires. Apple permits only the "Download
+  on the App Store" and "Pre-order on the App Store" wording — never
+  "Coming soon". Give that artwork its own rule rather than restyling these.
 */
 .store-status {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px 18px;
-  margin-top: 32px;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 34px;
 }
 
 .store-status-line {
   margin: 0;
-  color: var(--muted);
-  font-size: 15px;
-  font-weight: 650;
+  color: var(--dim);
+  font-size: 13.5px;
+  font-weight: 600;
 }
 
-.store-status-link {
-  display: inline-flex;
-  min-height: 48px;
-  align-items: center;
-  border-radius: 999px;
-  background: var(--blue);
-  padding: 0 22px;
-  color: #ffffff;
-  font-weight: 800;
-  box-shadow: 0 12px 30px rgba(18, 61, 37, 0.18);
-  transition: transform 160ms ease, box-shadow 160ms ease;
-}
+/* ----------------------------------------------------------- phone stage */
 
-.store-status-link:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 34px rgba(18, 61, 37, 0.25);
-}
-
-/*
-  The phone is in flow, so the stage is exactly as tall as the phone and can
-  never be clipped by the section below it. The block padding leaves room for
-  the corners the 2.2deg rotation pushes past the layout box.
-*/
 .phone-stage {
   position: relative;
   display: flex;
   justify-content: center;
-  width: min(520px, 100%);
-  margin-inline: auto;
-  padding-block: 10px;
+  width: 100%;
+  margin-top: clamp(44px, 6vw, 72px);
+  padding-bottom: 8px;
 }
 
 .orbit {
   position: absolute;
-  border: 1px solid rgba(23, 137, 76, 0.18);
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .orbit-one {
-  top: 1%;
-  right: -10%;
-  width: 540px;
-  height: 540px;
+  width: min(760px, 118vw);
+  height: min(760px, 118vw);
 }
 
 .orbit-two {
-  top: 13%;
-  right: 0;
-  width: 410px;
-  height: 410px;
+  width: min(560px, 92vw);
+  height: min(560px, 92vw);
 }
 
 /*
   content-box so the aspect ratio describes the screen rather than the screen
   plus the bezel; with the global border-box the two drift apart and the
-  screenshot gets letterboxed inside the frame.
+  screenshots get letterboxed inside the frame.
 */
 .phone {
   position: relative;
   z-index: 2;
   box-sizing: content-box;
-  width: 278px;
+  width: clamp(232px, 25vw, 296px);
   aspect-ratio: 1320 / 2868;
   overflow: hidden;
-  transform: rotate(2.2deg);
-  border: 7px solid #1b3325;
-  border-radius: 48px;
-  background: #f9fcfa;
+  border: 8px solid #1a1a1a;
+  border-radius: 52px;
+  background: #0d0d0d;
   box-shadow:
-    0 42px 90px rgba(26, 72, 44, 0.24),
-    0 0 0 2px #0a2315,
-    0 0 70px rgba(23, 137, 76, 0.14);
+    0 0 0 2px rgba(255, 255, 255, 0.14),
+    0 46px 110px rgba(0, 0, 0, 0.7),
+    0 0 120px rgba(255, 255, 255, 0.07);
 }
 
-.phone-screenshot {
-  display: block;
+/*
+  The screens crossfade on a pure-CSS timeline: four slides, each visible for
+  a quarter of --cycle, with the fade of one overlapping the fade of the next.
+  Swapping this for a real screen recording is a one-element change — drop a
+  <video autoplay loop muted playsinline> in place of .phone-media and give it
+  the same width/height/object-fit.
+*/
+.phone-media {
+  --cycle: 15s;
+
+  position: relative;
   width: 100%;
   height: 100%;
-  object-fit: contain;
 }
 
-.showcase {
-  border-top: 1px solid var(--line);
-  background: var(--panel);
-  padding-block: clamp(72px, 9vw, 118px);
-}
-
-.showcase-heading {
-  max-width: 720px;
-}
-
-.showcase-heading h2 {
-  margin: 22px 0 0;
-  color: var(--ink);
-  font-size: clamp(38px, 5vw, 66px);
-  letter-spacing: -.055em;
-  line-height: 1;
-}
-
-.showcase-heading > p:last-child {
-  max-width: 610px;
-  margin: 22px 0 0;
-  color: var(--muted);
-  font-size: 17px;
-  line-height: 1.65;
-}
-
-.shot-row {
-  display: grid;
-  align-items: start;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 48px;
-}
-
-.shot {
-  margin: 0;
-}
-
-.shot img {
-  display: block;
+.phone-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  border: 1px solid rgba(11, 103, 56, .15);
-  border-radius: 28px;
-  box-shadow: 0 22px 55px rgba(18, 61, 37, .13);
+  height: 100%;
+  opacity: 0;
+  object-fit: cover;
+  object-position: top center;
+  animation: phone-cycle var(--cycle) infinite;
 }
 
-.shot figcaption {
-  margin-top: 16px;
-  color: #3f5848;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.45;
+.phone-media img:nth-child(1) { animation-delay: calc(var(--cycle) * -0.00); }
+.phone-media img:nth-child(2) { animation-delay: calc(var(--cycle) * 0.25); }
+.phone-media img:nth-child(3) { animation-delay: calc(var(--cycle) * 0.50); }
+.phone-media img:nth-child(4) { animation-delay: calc(var(--cycle) * 0.75); }
+
+@keyframes phone-cycle {
+  0%   { opacity: 0; }
+  4%   { opacity: 1; }
+  25%  { opacity: 1; }
+  29%  { opacity: 0; }
+  100% { opacity: 0; }
 }
+
+/* ---------------------------------------------------------------- ticker */
 
 .race-ticker {
   position: relative;
+  z-index: 1;
   overflow: hidden;
   border-block: 1px solid var(--line);
-  background: #edf7f0;
+  margin-top: clamp(56px, 7vw, 96px);
+  background: var(--bg-soft);
   white-space: nowrap;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
 }
 
 .race-ticker-track {
   display: flex;
   width: max-content;
   align-items: center;
-  gap: 24px;
-  padding: 19px 0;
+  gap: 22px;
+  padding: 18px 0;
   animation: ticker 140s linear infinite;
 }
 
 .ticker-item {
   display: inline-flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
 .ticker-item > span {
-  color: #4f6a58;
+  color: var(--dim);
   font-size: 11px;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
 .ticker-item > i {
-  color: var(--blue);
-  font-size: 13px;
+  color: var(--accent-deep);
+  font-size: 12px;
   font-style: normal;
 }
 
@@ -376,95 +414,637 @@ svg {
   to { transform: translateX(-50%); }
 }
 
-@media (max-width: 1000px) {
-  .hero-inner {
-    min-height: auto;
-    grid-template-columns: 1fr;
-    padding-block: 72px 56px;
-    text-align: center;
+/* -------------------------------------------------------------- features */
+
+.features {
+  padding-block: clamp(80px, 11vw, 150px) 0;
+}
+
+.section-head {
+  margin: 0 auto;
+  text-align: center;
+}
+
+/*
+  The width cap lives on the h2, not the wrapper: `ch` resolves against the
+  element's own font-size, so on the wrapper it would measure the 16px body
+  text and squeeze the heading to a single word per line.
+*/
+.section-head h2 {
+  max-width: 16ch;
+  margin: 0 auto;
+  font-size: clamp(34px, 4.6vw, 62px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: clamp(44px, 6vw, 76px);
+}
+
+.card-col {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 44px;
+  background: var(--card);
+  padding: clamp(38px, 4.4vw, 60px) clamp(26px, 3.2vw, 46px) 0;
+  text-align: center;
+}
+
+.card-alt {
+  background: var(--card-alt);
+}
+
+.card-tall { min-height: 620px; }
+.card-short { min-height: 430px; }
+
+.card h3 {
+  max-width: 17ch;
+  margin: 0 auto;
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+}
+
+.card p {
+  max-width: 34ch;
+  margin: 16px auto 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.62;
+}
+
+/* Each infographic sits in the leftover space below the copy. */
+.fig {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 0;
+  margin-top: 34px;
+}
+
+/* --- infographic: notification stack --- */
+
+.fig-notify {
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+  justify-content: flex-end;
+  width: 100%;
+  padding-bottom: 44px;
+}
+
+.notif {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.035);
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.notif.is-live {
+  border-color: rgba(25, 158, 112, 0.5);
+  background: rgba(25, 158, 112, 0.12);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+.notif.is-past {
+  opacity: 0.45;
+}
+
+.notif-icon {
+  display: grid;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--muted);
+}
+
+.notif-icon.i-open { background: var(--c-open); color: #000000; }
+.notif-icon.i-close { background: var(--c-close); color: #000000; }
+.notif-icon.i-draw { background: var(--c-draw); color: #000000; }
+
+.notif-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.notif-body {
+  min-width: 0;
+}
+
+.notif-body strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.notif-body span {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--dim);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notif.is-live .notif-body span {
+  color: var(--c-open-ink);
+}
+
+/* --- infographic: calendar --- */
+
+.fig-cal {
+  align-items: flex-start;
+  width: 100%;
+  padding-bottom: 40px;
+}
+
+.cal {
+  width: min(300px, 100%);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 20px;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-grid i {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--dim);
+  font-size: 11px;
+  font-style: normal;
+}
+
+/*
+  Marked days carry black ink on a solid fill so the date stays legible, and the
+  legend names every colour -- identity is never carried by hue alone.
+*/
+.cal-grid i.is-open,
+.cal-grid i.is-close,
+.cal-grid i.is-draw,
+.cal-grid i.is-race {
+  color: #000000;
+  font-weight: 750;
+}
+
+.cal-grid i.is-open { background: var(--c-open); }
+.cal-grid i.is-close { background: var(--c-close); }
+.cal-grid i.is-draw { background: var(--c-draw); }
+
+.cal-grid i.is-race {
+  background: var(--c-race);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22);
+}
+
+.cal-key {
+  display: grid;
+  justify-content: center;
+  grid-template-columns: repeat(2, auto);
+  gap: 8px 18px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cal-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-key b {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.cal-key b.k-open { background: var(--c-open); }
+.cal-key b.k-close { background: var(--c-close); }
+.cal-key b.k-draw { background: var(--c-draw); }
+.cal-key b.k-race { background: var(--c-race); }
+
+/* --- infographic: crew --- */
+
+.fig-crew {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+  padding-bottom: 44px;
+}
+
+.crew {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  padding: 12px 15px;
+  text-align: left;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+/*
+  Emoji are their own colour glyphs, so this slot needs size rather than the
+  weight/tracking the initials use. The explicit emoji stack keeps the glyph
+  from falling back to a monochrome outline on platforms whose UI font ships one.
+*/
+.avatar-emoji {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji",
+    var(--sans);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.crew-body {
+  min-width: 0;
+  flex: 1;
+}
+
+/* Long handles must truncate rather than run under the status tag. */
+.crew-body strong {
+  display: block;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crew-body span {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--dim);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crew-tag {
+  flex: none;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.crew-tag.racing {
+  background: rgba(25, 158, 112, 0.18);
+  color: var(--c-open-ink);
+}
+
+.crew-tag.interested {
+  background: rgba(57, 135, 229, 0.18);
+  color: var(--c-draw-ink);
+}
+
+/* --- infographic: entry routes --- */
+
+.fig-routes {
+  align-items: center;
+  width: 100%;
+  padding-bottom: 40px;
+}
+
+.routes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 340px;
+}
+
+.route {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 10px 16px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.route.is-on {
+  border-color: rgba(25, 158, 112, 0.45);
+  background: rgba(25, 158, 112, 0.12);
+  color: var(--c-open-ink);
+}
+
+.route svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* ----------------------------------------------------------------- outro */
+
+.outro {
+  padding-block: clamp(96px, 13vw, 180px);
+  text-align: center;
+}
+
+.outro h2 {
+  max-width: 14ch;
+  margin: 0 auto;
+  font-size: clamp(42px, 6.4vw, 92px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+.outro h2 em {
+  color: var(--text);
+  font-style: normal;
+}
+
+.outro p {
+  max-width: 52ch;
+  margin: 26px auto 0;
+  color: var(--muted);
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.65;
+}
+
+.outro .store-status {
+  margin-top: 36px;
+}
+
+/* ---------------------------------------------------------- scroll reveal */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+  color: var(--dim);
+  font-size: 0.875rem;
+}
+
+.footer-inner nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem 1.5rem;
+}
+
+.footer-inner a {
+  color: var(--muted);
+  transition: color 160ms ease;
+}
+
+.footer-inner a:hover {
+  color: var(--accent);
+}
+
+/* Apple and Google both require these credit lines wherever their marks appear. */
+.footer-legal {
+  margin: 0 0 1.75rem;
+  color: #5a5a5a;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------- legal / support pages */
+
+.document {
+  width: min(100% - 2.5rem, 760px);
+  min-height: calc(100vh - 200px);
+  margin: 0 auto;
+  padding: calc(84px + clamp(2.5rem, 7vw, 5rem)) 0 clamp(3rem, 8vw, 6rem);
+}
+
+.document h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 7vw, 3.75rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.document .effective {
+  margin: 0.85rem 0 2rem;
+  color: var(--dim);
+  font-size: 0.875rem;
+}
+
+.document .intro {
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.document section {
+  margin-top: 2.25rem;
+}
+
+.document h2 {
+  margin: 0 0 0.6rem;
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.document p,
+.document li {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.document ul,
+.document ol {
+  padding-left: 1.25rem;
+}
+
+.document a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.2em;
+}
+
+.document .primary-link {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.25rem;
+  border-radius: 999px;
+  background: var(--accent);
+  padding: 0.75rem 1.4rem;
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.document .primary-link:hover {
+  box-shadow: 0 14px 34px rgba(255, 255, 255, 0.18);
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+    margin-inline: auto;
   }
 
-  .hero-copy {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
+  .card-tall,
+  .card-short {
+    min-height: 0;
   }
 
-  .shot-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .fig {
+    margin-top: 30px;
   }
 
+  .fig-notify,
+  .fig-crew,
+  .fig-cal,
+  .fig-routes {
+    padding-bottom: 44px;
+  }
 }
 
 @media (max-width: 720px) {
   .shell {
-    width: min(100% - 30px, 1180px);
+    width: min(100% - 32px, 1180px);
   }
 
-  .hero-inner {
-    padding-block: 64px 52px;
+  .header-inner {
+    min-height: 72px;
   }
 
-  .hero h1 {
-    font-size: clamp(48px, 14vw, 68px);
-  }
-
-  .hero-lede {
-    font-size: 16px;
-  }
-
-  .phone {
-    width: 254px;
-  }
-
-  .showcase-heading {
-    text-align: center;
-  }
-
-  .showcase-heading .eyebrow {
-    justify-content: center;
-  }
-
-  .shot-row {
-    gap: 28px 14px;
-  }
-
-  .shot img {
-    border-radius: 20px;
-  }
-
-}
-
-@media (max-width: 390px) {
-  .brand span {
-    font-size: 23px;
+  .hero {
+    padding-top: 72px;
   }
 
   .brand {
-    gap: 8px;
+    font-size: 21px;
   }
 
   .brand-icons svg {
-    width: 29px;
-    height: 29px;
+    width: 26px;
+    height: 26px;
   }
 
   .brand-icons .brand-tap {
-    width: 27px;
-    height: 27px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .pill {
+    min-height: 42px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+
+  .card {
+    border-radius: 32px;
   }
 
   .phone {
-    width: 220px;
+    border-radius: 44px;
+  }
+}
+
+@media (max-width: 680px) {
+  .footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
-  .store-status {
-    width: 100%;
-  }
-
-  .store-status-link {
-    width: 100%;
-    justify-content: center;
+  .footer-inner nav {
+    justify-content: flex-start;
   }
 }
 
@@ -481,115 +1061,22 @@ svg {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
-}
 
-.site-footer {
-  border-top: 1px solid var(--line);
-  background: var(--panel);
-}
-
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
-  color: var(--muted);
-  font-size: .875rem;
-}
-
-.footer-inner nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: .75rem 1.25rem;
-}
-
-/* Apple and Google both require these credit lines wherever their marks appear. */
-.footer-legal {
-  margin: 0 0 1.5rem;
-  color: var(--dim);
-  font-size: .75rem;
-  line-height: 1.6;
-}
-
-.footer-inner a,
-.document a {
-  color: var(--blue-bright);
-  text-decoration-thickness: .08em;
-  text-underline-offset: .2em;
-}
-
-.document {
-  width: min(100% - 2rem, 760px);
-  min-height: calc(100vh - 154px);
-  margin: 0 auto;
-  padding: calc(88px + clamp(2.5rem, 7vw, 5rem)) 0 clamp(2.5rem, 7vw, 5rem);
-}
-
-.document h1 {
-  margin: 0;
-  color: var(--ink);
-  font-size: clamp(2rem, 7vw, 3.5rem);
-  line-height: 1;
-  letter-spacing: -.045em;
-}
-
-.document .effective {
-  margin: .75rem 0 2rem;
-  color: var(--muted);
-  font-size: .875rem;
-}
-
-.document .intro {
-  color: var(--ink);
-  font-size: 1.05rem;
-  line-height: 1.7;
-}
-
-.document section {
-  margin-top: 2rem;
-}
-
-.document h2 {
-  margin: 0 0 .5rem;
-  color: var(--ink);
-  font-size: 1.15rem;
-}
-
-.document p,
-.document li {
-  color: var(--muted);
-  line-height: 1.75;
-}
-
-.document ul,
-.document ol {
-  padding-left: 1.25rem;
-}
-
-.document .primary-link {
-  display: inline-flex;
-  min-height: 48px;
-  align-items: center;
-  justify-content: center;
-  margin-top: 1.25rem;
-  border-radius: 999px;
-  background: var(--blue);
-  padding: .75rem 1.25rem;
-  color: #fff;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-@media (max-width: 680px) {
-  .footer-inner {
-    align-items: flex-start;
-    flex-direction: column;
+  /*
+    The blanket rule above would freeze every slide at its final keyframe,
+    which is opacity 0 — an empty phone. Pin the first screen instead.
+  */
+  .phone-media img {
+    animation: none !important;
+    opacity: 0;
   }
 
-  .footer-inner nav {
-    justify-content: flex-start;
+  .phone-media img:first-child {
+    opacity: 1;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
